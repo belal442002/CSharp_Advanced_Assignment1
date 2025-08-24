@@ -1,0 +1,51 @@
+Generics in C#
+Definition: Generics allow you to define classes, methods, interfaces, or delegates with a placeholder for the data type, enabling type safety and code reuse.
+Purpose:
+Avoid boxing/unboxing and casting (better performance).
+Increase code flexibility without losing type safety.
+Enable reusable data structures and algorithms.
+
+Generic Parameters
+A generic type parameter is a placeholder (like T) for a real type that gets specified when the generic is used.
+You can have multiple parameters (T, U, etc.), often given descriptive names like TKey, TValue.
+
+Types of Constraints:
+
+1-Reference Type Constraint (class)
+Restricts the type parameter to be a reference type (e.g., classes, interfaces, delegates, arrays).
+Useful when you want to ensure the type supports null assignment.
+
+2-Value Type Constraint (struct)
+Restricts the type parameter to be a value type (like int, double, custom structs).
+Cannot be Nullable<T> unless explicitly allowed.
+
+3-Default Constructor Constraint (new())
+Ensures the type parameter has a public parameterless constructor.
+Allows you to create new instances of T inside the generic class or method.
+
+4-Base Class Constraint
+Restricts the type parameter to a specific base class or a class derived from it.
+Allows using members of that base class on the generic type.
+
+5-Interface Constraint
+Restricts the type parameter to types that implement a specific interface.
+Allows calling interface members on the type parameter.
+
+6-Unmanaged Constraint (C# 7.3+)
+Restricts the type parameter to unmanaged types (no reference types, only structs without reference fields).
+Useful for low-level memory operations.
+
+7-Notnull Constraint (C# 8.0+)
+Ensures the type parameter cannot be a nullable reference or nullable value type.
+Helps enforce stricter null-safety.
+
+Multiple Constraints
+
+You can apply multiple constraints to a single type parameter, in a specific order:
+Class/struct constraint first,
+then base class constraint,
+then interface constraints,
+and finally constructor constraint.
+
+Example order (conceptually):
+where T : class, BaseClass, IInterface, new()
